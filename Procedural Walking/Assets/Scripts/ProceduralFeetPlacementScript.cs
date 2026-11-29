@@ -1,8 +1,5 @@
 using UnityEditor.AnimatedValues;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.SocialPlatforms;
-using UnityEngine.UIElements;
 
 public class ProceduralFeetPlacementScript : MonoBehaviour
 {
@@ -10,13 +7,14 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
     /*
     
             --How To Implement--
-    1) Open Character Controller -> Create 2 Float Parameters "IKLFootWeight" & "IKRFootWeight" (Used to determine when to use IK)
-    2) In Character Animations FBX create 2 new Curves -> Title them "IKLFootWeight" & "IKRFootWeight" -> Assign curve values (1 = On, 0 = Off)
-    3) Put Script onto Character Game Object
-    4) Character Tag = Player and Layer = Player
-    5) Script LayerMask = Everything Except Player
-    6) Tag everything walkable as "Walkable"
-    7) Adjust Script Variables to get desired effect
+    1) Open Animator Controller -> Layers Tab -> Base Layer -> Gear Icon -> Enable IK Pass
+    2) In Animator Controller -> Parameters Tab -> Create 2 Float Parameters "IKLFootWeight" & "IKRFootWeight" (Used to determine when to use IK)
+    3) In Character Animations FBX create 2 new Curves -> Title them "IKLFootWeight" & "IKRFootWeight" -> Assign curve values (1 = On, 0 = Off) -> Do this for all animations where you want IK
+    4) Put Script onto Character Game Object
+    5) Set GameObject's Tag and Layer to "Player"
+    6) In Script properties -> LayerMask = Every layer except Player
+    7) Everything walkable gameObject's tag = "Walkable"
+    8) Adjust script variables to get desired effect
 
             --Debug Mode--
     1) Green Rays = IK is Active
