@@ -102,10 +102,10 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
     #endregion
 
     #region FootIk
-    private void CalculateIK(AvatarIKGoal IKGoalFoot)
+    private void CalculateIK(AvatarIKGoal IKGoalFoot, string IKXFootWeight)
     {
-        anim.SetIKPositionWeight(IKGoalFoot, anim.GetFloat("IKLFootWeight"));
-        anim.SetIKRotationWeight(IKGoalFoot, anim.GetFloat("IKLFootWeight"));
+        anim.SetIKPositionWeight(IKGoalFoot, anim.GetFloat(IKXFootWeight));
+        anim.SetIKRotationWeight(IKGoalFoot, anim.GetFloat(IKXFootWeight));
 
         RaycastHit hit;
         Ray ray = new Ray(anim.GetIKPosition(IKGoalFoot) + Vector3.up, Vector3.down);
@@ -142,8 +142,8 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
     {
         if (anim)
         {
-            CalculateIK(AvatarIKGoal.LeftFoot);
-            CalculateIK(AvatarIKGoal.RightFoot);
+            CalculateIK(AvatarIKGoal.LeftFoot, "IKLFootWeight");
+            CalculateIK(AvatarIKGoal.RightFoot, "IKRFootWeight");
             AdjustCharacterCenter();
         }
     }
