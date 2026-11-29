@@ -2,8 +2,8 @@
 A modular Unity script for bipedal humanoid characters that uses Inverse Kinematics (IK) to dynamically position feet directly on surfaces.
 [Link to IK Script](https://github.com/BigEely/Procedural-Walking-Project/blob/main/Procedural%20Walking/Assets/Scripts/ProceduralFeetPlacementScript.cs)
 
-# Showcase
-https://github.com/user-attachments/assets/8fcaa098-614b-44f4-80cf-45f6ea3e2343
+## Showcase
+https://github.com/user-attachments/assets/bd3a3eb3-3b91-4b40-abfc-80bccdde37da
 
 ### How To Implement
   1) Open Animator Controller -> Layers Tab -> Base Layer -> Gear Icon -> Enable IK Pass
