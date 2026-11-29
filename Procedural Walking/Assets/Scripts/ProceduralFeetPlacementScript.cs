@@ -64,7 +64,7 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
     #endregion
 
     #region CharacterCenter
-    private void AdjustCharacterCenter()
+    private void AdjustCharacterCenter() //When both left and right foot raycasts find ground beneath them -> find the difference in height and shift the center of the character controller downwards so that both feet can touch the ground.
     {
         bool leftGrounded = CheckGround(AvatarIKGoal.LeftFoot, out RaycastHit leftHit);
         bool rightGrounded = CheckGround(AvatarIKGoal.RightFoot, out RaycastHit rightHit);
