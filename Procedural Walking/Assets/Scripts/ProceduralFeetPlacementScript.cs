@@ -5,7 +5,6 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
 {
     #region Tutorial
     /*
-    
             --How To Implement--
     1) Open Animator Controller -> Layers Tab -> Base Layer -> Gear Icon -> Enable IK Pass
     2) In Animator Controller -> Parameters Tab -> Create 2 Float Parameters "IKLFootWeight" & "IKRFootWeight" (Used to determine when to use IK)
@@ -19,7 +18,6 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
             --Debug Mode--
     1) Green Rays = IK is Active
     2) Red Rays = Ik is Inactive
-
     */
     #endregion
 
@@ -30,10 +28,10 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
     [Header("Character Settings")]
     public LayerMask layerMask;
     [Range(0, 1f)]
-    public float DistanceToGround; //Initial Height Offset for character, Adjust so that feet touches ground
+    public float DistanceToGround; //Initial Height Offset for character, Adjust so that feet touch the ground
 
     [Header("Collider Settings")]
-    public float centerMax = 1.4f; //How high can the IK collisider move up. Higher = character IK moves downwards
+    public float centerMax = 1.4f; //How high the character collider center moves up. Higher value = character moves downwards more.
     private float centerMin;
     [Range(1f,1.5f)]
     public float groundCheckDistance = 1.5f; //How far do the Foot IK Rays shoot downwards to find ground (used for uneven terrain) ()
@@ -55,7 +53,7 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
 
     private void Update()
     {
-        //If the player doesn't jump delete this, Used to handle falling animations
+        //If the player doesn't jump, delete this. Used to handle falling animations
         if ((Input.GetKeyDown(KeyCode.Space))) 
         {
             anim.SetBool("Grounded", !anim.GetBool("Grounded"));
@@ -102,7 +100,7 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
     #endregion
 
     #region FootIk
-    private void CalculateIK(AvatarIKGoal IKGoalFoot, string IKXFootWeight)
+    private void CalculateIK(AvatarIKGoal IKGoalFoot, string IKXFootWeight) //When feet touch the ground -> IK is on (Based on animation curves) -> Put feet at raycast hit position and rotate it based on raycast hit.normal 
     {
         anim.SetIKPositionWeight(IKGoalFoot, anim.GetFloat(IKXFootWeight));
         anim.SetIKRotationWeight(IKGoalFoot, anim.GetFloat(IKXFootWeight));
