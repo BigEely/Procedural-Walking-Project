@@ -4,9 +4,6 @@ A modular Unity script for bipedal humanoid characters that uses Inverse Kinemat
 
 [![Showcase](https://img.youtube.com/vi/APOPm01BVrk/hqdefault.jpg)]([https://www.youtube.com/embed/APOPm01BVrk](https://www.youtube.com/watch?v=_Wd0jO9_Zd0))
 
-[<img src="https://img.youtube.com/vi/APOPm01BVrk/hqdefault.jpg" width="600" height="300"
-/>]([https://www.youtube.com/embed/APOPm01BVrk](https://www.youtube.com/watch?v=_Wd0jO9_Zd0))
-
 ### How To Implement
   1) Open Animator Controller -> Layers Tab -> Base Layer -> Gear Icon -> Enable IK Pass
   2) In Animator Controller -> Parameters Tab -> Create 2 Float Parameters "IKLFootWeight" & "IKRFootWeight" (Used to determine when to use IK)
