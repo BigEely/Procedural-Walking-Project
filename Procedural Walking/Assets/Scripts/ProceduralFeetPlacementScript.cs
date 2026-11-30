@@ -123,7 +123,6 @@ public class ProceduralFeetPlacementScript : MonoBehaviour
                 Vector3 footForward = Vector3.ProjectOnPlane(transform.forward, hit.normal).normalized;
                 Quaternion targetRotation = Quaternion.LookRotation(footForward, hit.normal);
                 anim.SetIKRotation(IKGoalFoot, targetRotation);
-                //anim.SetIKRotation(AvatarIKGoal.LeftFoot, Quaternion.LookRotation(transform.forward, hit.normal));
             }
             else
             {
